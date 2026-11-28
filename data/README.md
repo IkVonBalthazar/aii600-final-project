@@ -1,40 +1,83 @@
 # Data
 
-The files the notebook reads are not committed. When the terms let you republish them, they are assets on the GitHub release tagged `data`. The release is public. When the terms let you download the files but not republish them, do not create that release. Write the command that downloads them from the source, and say what it needs (an account, a key in `.env`, a path).
+## Source
 
-`OWNER/REPO` is your fork, the form `username/aii600-final-project`. In the clone, once:
+UCI Machine Learning Repository — Phishing Websites Dataset.
+
+https://archive.ics.uci.edu/dataset/327/phishing+websites
+
+## License and Attribution
+
+The dataset is licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0).
+Redistribution is permitted with appropriate attribution.
+
+License: https://creativecommons.org/licenses/by/4.0/
+
+Citation:
+Mohammad, R. & McCluskey, L. (2012).
+Phishing Websites [Dataset].
+UCI Machine Learning Repository.
+https://doi.org/10.24432/C51W2X
+
+The dataset was exported to CSV for this project.
+
+## Data File
+
+- File name: `phishing_websites.csv`
+- Format: CSV
+- Observations: 11,055
+- Predictive features: 30
+- Target variables: 1
+- Legitimate websites: 6,157 (55.69%)
+- Phishing websites: 4,898 (44.31%)
+- Missing values: 0
+
+## Unit of Observation
+
+Each observation represents an individual website instance described by engineered website characteristics and a classification label.
+
+## Time Span
+
+The dataset was donated to UCI on March 25, 2015.
+The exact collection period is unknown.
+
+The data was collected primarily from PhishTank,
+MillerSmiles and Google search queries.
+
+Individual website timestamps are unavailable.
+## Download Instructions
+
+The dataset is stored as an asset in the GitHub release tagged `data`.
+
+Release:
+
+https://github.com/IkVonBalthazar/aii600-final-project/releases/tag/data
+
+Download the dataset from the project root using GitHub CLI:
 
 ```bash
-gh repo set-default OWNER/REPO
+gh release download data --dir data --repo IkVonBalthazar/aii600-final-project
 ```
 
-Create the release from the project root, after the files are in this folder:
+## SHA-256 Checksum
 
-```bash
-gh release create data data/your-file.csv --repo OWNER/REPO --title "Data" --notes "See data/README.md"
+File: `phishing_websites.csv`
+
+```text
+38c72ea368090468bc8f0b1bcf4d40d017ac3a34ba4be88f4223057fe0d7ba06
 ```
 
-Add every file the notebook reads. When a file changes:
+Verify the checksum in Windows PowerShell:
 
-```bash
-gh release upload data data/your-file.csv --repo OWNER/REPO --clobber
+```powershell
+Get-FileHash data\phishing_websites.csv -Algorithm SHA256
 ```
 
-On another machine:
+The notebook verifies the SHA-256 checksum before loading the dataset.
 
-```bash
-gh release download data --dir data --repo OWNER/REPO
-```
+## Limitations
 
-Record a SHA-256 for each file. Replacing a file with `--clobber` does not show up in git, so update the hash in the same commit:
+The historical dataset may not represent modern phishing techniques or current phishing prevalence. Identical feature vectors may occur across observations, potentially producing optimistic performance estimates under random data splitting.
 
-```bash
-shasum -a 256 data/your-file.csv
-```
-
-Replace the lines below.
-
-- Source, and whether the terms let you republish the files.
-- File names. On the `data` release, or the command that downloads them from the source.
-- SHA-256 of each file.
-- Unit of observation, sample size, and time span.
+The dataset is not committed directly to the Git repository.

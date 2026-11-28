@@ -6,6 +6,18 @@ Follow the [final project lab](https://vsokolov.org/labs/final-project-lab.html)
 
 ## Who
 
+**Project Title:** Phishing Website Detection Using Machine Learning
+
+**Author:** Ikechukwu Okogwu
+
+**GitHub Username:** IkVonBalthazar
+
+**Course:** AII 600 - Foundations and Practice of Machine Learning for Artificial Intelligence
+
+**Project Type:** Individual Project
+
+**Project Description:** This project evaluates logistic regression and decision tree models against a majority-class baseline to identify phishing websites and reduce false negatives. Model performance is evaluated using historical held-out data, uncertainty analysis, probability calibration and a cost-based decision framework.
+
 Alone, or a group of at most three. One person forks. That person adds the other members and `VadimSokolov` as collaborators. On a repository owned by a personal account the role is Write. On the fork, write the names and GitHub usernames under this heading. One person speaks at the presentation. Every member can explain the whole repository.
 
 ## Fork
@@ -55,6 +67,8 @@ Leave the data files out of git. A file you are allowed to republish goes on the
 ## Tools
 
 R or Python. Use the language you can explain. AI assistants are allowed. On your fork, add one line to this README: what you used, and for what. You are responsible for everything on `main`, including the parts you did not write.
+
+**AI Disclosure:** ChatGPT was used to assist with Python code development, debugging, statistical analysis, interpretation of model results, project documentation and GitHub troubleshooting.
 
 ## Files
 
