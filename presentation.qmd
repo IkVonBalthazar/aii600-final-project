@@ -1,5 +1,8 @@
+
 ---
-title: "Project title"
+title: "Phishing Website Detection Using Machine Learning"
+author: "Uzochukwu Okogwu"
+subtitle: "AII 600 Final Project"
 format:
   revealjs:
     embed-resources: true
@@ -11,16 +14,58 @@ format:
 
 ## Action
 
-What should be done. Replace this sentence.
+**Use a decision tree to flag suspected phishing websites for human investigation.**
+
+- Analyze 30 website characteristics.
+- Flag websites classified as phishing.
+- Prioritize reducing missed phishing websites.
+- Do not treat unflagged websites as guaranteed safe.
 
 ## Reason
 
-Why, in the decision maker's units. The held-out score in `analysis.ipynb` has to agree with this slide.
+**The decision tree misses fewer phishing websites than the alternatives.**
+
+| Model | Accuracy | Missed phishing sites per 1,000 websites |
+|---|---:|---:|
+| Majority baseline | 55.68% | 443.24 |
+| Logistic regression | 92.76% | 44.32 |
+| Decision tree | 96.97% | 19.90 |
+
+- Dataset: 11,055 website observations.
+- Held-out test set: 2,211 observations.
+- Decision tree reduced missed phishing websites by 95.51% compared with the baseline.
 
 ## Risk
 
-The main risk of the action: a probability or a cost, not the held-out score.
+**The decision tree can still miss dangerous websites.**
+
+- For 10,000 websites, simulation estimates approximately 199 missed phishing websites.
+- Simulated 95% prediction interval: 173–228 missed phishing websites, assuming historical error rates remain constant.
+- Approximately 64.59% of test feature vectors also appeared in training.
+- Historical data may not represent modern phishing techniques.
+
+Use human oversight and validate the model on recent, independent data before deployment.
+
 
 ## Value
 
-What it is worth to be less wrong, in the units of the loss.
+::: {style="font-size: 0.75em;"}
+
+**The decision tree produces the lowest estimated loss.**
+
+Loss function: $L = 10FN + FP$
+
+FN = missed phishing sites; FP = incorrectly flagged legitimate sites.
+
+| Model | Total loss |
+|---|---:|
+| Majority baseline | 9,800 |
+| Logistic regression | 1,042 |
+| **Decision tree** | **463** |
+
+- **579 loss units saved** compared with logistic regression.
+- **95.28% lower loss** compared with the baseline.
+
+Assumption: Missing phishing is ten times more costly than a false alarm.
+
+:::
