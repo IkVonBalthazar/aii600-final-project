@@ -8,7 +8,7 @@ Follow the [final project lab](https://vsokolov.org/labs/final-project-lab.html)
 
 **Project Title:** Phishing Website Detection Using Machine Learning
 
-**Author:** Ikechukwu Okogwu
+**Author:** Uzochukwu Okogwu
 
 **GitHub Username:** IkVonBalthazar
 
